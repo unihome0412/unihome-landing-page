@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Restablecer contraseña · UniHome</title>
+  <meta name="description" content="Abre este enlace en la aplicación de UniHome para crear una nueva contraseña.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#FFF9F5">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <link rel="icon" href="assets/favicon.png">
+
+  <style>
+    :root {
+      --coral: #F07666;
+      --coral-deep: #D9544A;
+      --coral-soft: #FFF0ED;
+      --mint: #70B0A6;
+      --mint-soft: #E5F4F1;
+      --gold: #E9BC56;
+      --gold-soft: #FFF7DF;
+      --ink: #0F172A;
+      --slate: #4E5A6B;
+      --cream: #FFF9F5;
+      --card: #FFFEFC;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: clamp(20px, 4vw, 36px);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 6% 10%, rgba(240, 118, 102, .14), transparent 26rem),
+        radial-gradient(ellipse at 94% 90%, rgba(112, 176, 166, .16), transparent 28rem),
+        var(--cream);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; }
+
+    :focus-visible {
+      outline: 3px solid var(--mint);
+      outline-offset: 3px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      padding: clamp(26px, 5vw, 40px);
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid rgba(15, 23, 42, .06);
+      box-shadow: 0 24px 64px rgba(75, 45, 39, .12);
+      text-align: center;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      text-decoration: none;
+    }
+
+    .brand picture { display: contents; }
+
+    .brand img {
+      width: auto;
+      height: 36px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: #2f6b62;
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+    }
+
+    .badge--warn {
+      background: var(--coral-soft);
+      color: var(--coral-deep);
+    }
+
+    .badge--warn::before {
+      background: var(--coral-deep);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.42rem, 4.5vw, 1.78rem);
+      line-height: 1.15;
+      letter-spacing: -.03em;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--slate);
+      font-size: .95rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 15px;
+      background: var(--coral-deep);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(217, 84, 74, .28);
+      transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+    }
+
+    .btn-primary:hover {
+      background: #c7473e;
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(217, 84, 74, .34);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(15, 23, 42, .14);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: .92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color .18s ease, border-color .18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(15, 23, 42, .04);
+      border-color: rgba(15, 23, 42, .24);
+    }
+
+    .btn-secondary--ok {
+      border-color: rgba(112, 176, 166, .6);
+      background: var(--mint-soft);
+      color: #25544d;
+    }
+
+    .manual-box {
+      margin-top: 18px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: #F8FAFC;
+      border: 1px solid rgba(15, 23, 42, .08);
+      text-align: left;
+    }
+
+    .manual-title {
+      margin: 0 0 6px;
+      font-size: .86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .manual-steps {
+      margin: 0 0 12px;
+      padding-left: 18px;
+      color: var(--slate);
+      font-size: .84rem;
+      line-height: 1.5;
+    }
+
+    .manual-steps li { margin-bottom: 4px; }
+
+    .token-preview {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, .1);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .78rem;
+      color: var(--ink);
+      word-break: break-all;
+      user-select: all;
+    }
+
+    .toggle-token {
+      margin-top: 8px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--slate);
+      font-family: inherit;
+      font-size: .8rem;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .hint {
+      margin: 16px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(233, 188, 86, .35);
+      color: #6b5416;
+      font-size: .82rem;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .footer-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--slate);
+      font-size: .84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(78, 90, 107, .45);
+      padding-bottom: 1px;
+    }
+
+    .footer-link:hover {
+      color: var(--coral-deep);
+      border-bottom-color: var(--coral-deep);
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card" aria-live="polite">
+    <a class="brand" href="index.html" aria-label="UniHome, inicio">
+      <picture>
+        <source type="image/webp" srcset="assets/logo-320.webp 1x, assets/logo-640.webp 2x">
+        <img src="assets/logo-320.png" alt="UniHome" width="320" height="92">
+      </picture>
+    </a>
+
+    <!-- Estado: enlace válido -->
+    <section id="stateValid" hidden>
+      <p class="badge">Recuperación de cuenta</p>
+      <h1>Restablece tu contraseña en UniHome</h1>
+      <p>
+        Tu código de recuperación está listo y ya lo quitamos de la barra de direcciones por seguridad. Toca el botón
+        para abrir la aplicación.
+      </p>
+
+      <div class="actions">
+        <a id="openAppBtn" class="btn-primary" href="#">Abrir en UniHome</a>
+        <button id="copyTokenBtn" class="btn-secondary" type="button">Copiar código de recuperación</button>
+      </div>
+
+      <div class="manual-box">
+        <p class="manual-title">¿No se abrió la app automáticamente?</p>
+        <ol class="manual-steps">
+          <li>Toca <strong>Copiar código de recuperación</strong>.</li>
+          <li>Abre <strong>UniHome</strong> → <strong>¿Olvidaste tu contraseña?</strong> → <strong>Ya tengo un código de recuperación</strong>.</li>
+          <li>Pega el código y define tu nueva contraseña.</li>
+        </ol>
+        <button id="toggleTokenBtn" class="toggle-token" type="button" aria-expanded="false">
+          Mostrar código manualmente
+        </button>
+        <div id="tokenPreview" class="token-preview" hidden></div>
+      </div>
+
+      <p class="hint">
+        Este código es de <strong>un solo uso</strong> y vence en <strong>30 minutos</strong>. Durante el acceso de
+        pruebas cerradas en Google Play, asegúrate de tener instalada la versión de prueba de UniHome
+        (<code>mx.unihome.app</code>).
+      </p>
+    </section>
+
+    <!-- Estado: enlace inválido o sin token -->
+    <section id="stateInvalid" hidden>
+      <p class="badge badge--warn">Enlace no válido</p>
+      <h1>No encontramos tu código de recuperación</h1>
+      <p>
+        Abre directamente el enlace desde el correo que te envió UniHome. Si el enlace ya expiró (vence a los 30
+        minutos) o ya fue utilizado, solicita uno nuevo desde la aplicación.
+      </p>
+      <div class="actions">
+        <a class="btn-primary" href="index.html">Ir al inicio de UniHome</a>
+      </div>
+    </section>
+
+    <!-- Estado sin JavaScript -->
+    <noscript>
+      <p class="badge badge--warn">JavaScript requerido</p>
+      <h1>Activa JavaScript para continuar</h1>
+      <p>
+        Necesitamos JavaScript para leer tu código de recuperación de forma segura y abrir la aplicación de UniHome.
+      </p>
+      <div class="actions">
+        <a class="btn-primary" href="index.html">Volver al inicio</a>
+      </div>
+    </noscript>
+
+    <a class="footer-link" href="index.html">← Volver a UniHome</a>
+  </main>
+
+  <script>
+    (function () {
+      // Configuración del deep link (paquete verificado en unihome-mobile/app.json: mx.unihome.app)
+      const APP_SCHEME = "unihome";
+      const APP_PATH = "restablecer";
+      const ANDROID_PACKAGE = "mx.unihome.app";
+
+      // 1. Leer el token de la URL y limpiarlo inmediatamente de la barra del navegador
+      const params = new URLSearchParams(window.location.search);
+      const rawToken = (params.get("token") || "").trim();
+
+      try {
+        if (window.location.search || window.location.hash) {
+          window.history.replaceState(null, "", window.location.pathname);
+        }
+      } catch (_) {
+        // Continuar de forma segura en WebViews que restrinjan replaceState
+      }
+
+      const validSection = document.getElementById("stateValid");
+      const invalidSection = document.getElementById("stateInvalid");
+
+      // Token generado por backend: 32 hex + '.' + 43 chars base64url (validación segura y flexible)
+      const isValidToken = /^[A-Za-z0-9._-]{16,256}$/.test(rawToken);
+
+      if (!isValidToken) {
+        invalidSection.hidden = false;
+        return;
+      }
+
+      const encodedToken = encodeURIComponent(rawToken);
+      const customSchemeUrl = APP_SCHEME + "://" + APP_PATH + "?token=" + encodedToken;
+      const androidIntentUrl =
+        "intent://" + APP_PATH + "?token=" + encodedToken +
+        "#Intent;scheme=" + APP_SCHEME +
+        ";package=" + ANDROID_PACKAGE + ";end";
+
+      const isAndroid = /Android/i.test(navigator.userAgent || "");
+
+      const openAppBtn = document.getElementById("openAppBtn");
+      const copyTokenBtn = document.getElementById("copyTokenBtn");
+      const toggleTokenBtn = document.getElementById("toggleTokenBtn");
+      const tokenPreview = document.getElementById("tokenPreview");
+
+      // Al hacer clic manual en Android usa intent:// directo al paquete mx.unihome.app
+      openAppBtn.href = isAndroid ? androidIntentUrl : customSchemeUrl;
+
+      copyTokenBtn.addEventListener("click", function () {
+        const markCopied = function () {
+          copyTokenBtn.textContent = "✓ Código copiado — pégalo en UniHome";
+          copyTokenBtn.classList.add("btn-secondary--ok");
+          window.setTimeout(function () {
+            copyTokenBtn.textContent = "Copiar código de recuperación";
+            copyTokenBtn.classList.remove("btn-secondary--ok");
+          }, 3500);
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(rawToken).then(markCopied).catch(function () {
+            tokenPreview.textContent = rawToken;
+            tokenPreview.hidden = false;
+            toggleTokenBtn.setAttribute("aria-expanded", "true");
+            toggleTokenBtn.textContent = "Ocultar código";
+          });
+        } else {
+          tokenPreview.textContent = rawToken;
+          tokenPreview.hidden = false;
+          toggleTokenBtn.setAttribute("aria-expanded", "true");
+          toggleTokenBtn.textContent = "Ocultar código";
+        }
+      });
+
+      toggleTokenBtn.addEventListener("click", function () {
+        const willShow = tokenPreview.hidden;
+        tokenPreview.textContent = willShow ? rawToken : "";
+        tokenPreview.hidden = !willShow;
+        toggleTokenBtn.setAttribute("aria-expanded", willShow ? "true" : "false");
+        toggleTokenBtn.textContent = willShow ? "Ocultar código" : "Mostrar código manualmente";
+      });
+
+      validSection.hidden = false;
+
+      // 2. Intento automático suave con custom scheme:
+      //    - Si la app ya tiene registrado el scheme "unihome://", se abre sola.
+      //    - Si la build actual de pruebas cerradas aún no registra el scheme, el navegador
+      //      se queda en esta página sin expulsar al usuario a Play Store, permitiendo copiar el código.
+      window.setTimeout(function () {
+        window.location.href = customSchemeUrl;
+      }, 150);
+    })();
+  </script>
+</body>
+
+</html>

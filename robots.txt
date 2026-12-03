@@ -1,6 +1,9 @@
-# Permitir a todos los rastreadores (Googlebot, Bingbot, etc.) indexar el sitio
+# Permitir a todos los rastreadores (Googlebot, Bingbot, etc.) indexar el sitio público
 User-agent: *
 Allow: /
+Disallow: /v1/
+Disallow: /restablecer
+Disallow: /restablecer.html
 
 # Ubicación del mapa del sitio
 Sitemap: https://unihome0412.github.io/unihome-landing-page/sitemap.xml

@@ -7,8 +7,6 @@
   <title>Alojamientos Universitarios · UniHome | Estudia lejos. Siéntete como en casa.</title>
   <meta name="description"
     content="Alojamientos universitarios seguros y cómodos cerca de tu campus en Tula, Hidalgo y alrededores. Encuentra cuartos y departamentos para estudiantes con arrendadores 100% verificados en UniHome. Descarga la app en Google Play.">
-  <meta name="keywords"
-    content="alojamientos universitarios, alojamientos universitarios tula, alojamientos universitarios hidalgo, alojamiento para estudiantes, renta de cuartos universitarios, departamentos para estudiantes, cuartos cerca de la universidad, hospedaje estudiantil, foráneos, UniHome">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#FFF9F5">
   <meta name="google-site-verification" content="z4gVek51fZ6IBPiyNHU2yY2FQVPA_Yjus97lYviuejo" />
@@ -27,7 +25,10 @@
   <meta property="og:title" content="Alojamientos Universitarios · UniHome">
   <meta property="og:description"
     content="Alojamientos universitarios seguros y cómodos cerca de tu campus en Tula, Hidalgo y alrededores. Encuentra cuartos y departamentos para estudiantes con arrendadores 100% verificados.">
-  <meta property="og:image" content="assets/mudanza-1280.jpg">
+  <meta property="og:image" content="https://unihome0412.github.io/unihome-landing-page/assets/mudanza-1280.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="853">
+  <meta property="og:image:alt" content="Estudiante universitario con caja de mudanza frente al campus · UniHome">
   <meta property="og:locale" content="es_MX">
   <meta property="og:site_name" content="UniHome">
 
@@ -36,7 +37,7 @@
   <meta name="twitter:title" content="Alojamientos Universitarios · UniHome">
   <meta name="twitter:description"
     content="Alojamientos universitarios seguros y cómodos cerca de tu campus con arrendadores verificados.">
-  <meta name="twitter:image" content="assets/mudanza-1280.jpg">
+  <meta name="twitter:image" content="https://unihome0412.github.io/unihome-landing-page/assets/mudanza-1280.jpg">
 
   <!-- Datos estructurados (Schema.org / Google Search) -->
   <script type="application/ld+json">
@@ -1027,7 +1028,7 @@
             </span>
           </a>
         </div>
-        <p class="note">Gratis · Disponible para Android</p>
+        <p class="note">Gratis · Android · Acceso anticipado (pruebas cerradas)</p>
       </div>
     </main>
 
@@ -1035,7 +1036,7 @@
     <div class="legal-bar">
       <a href="delete-account.html">Eliminar cuenta</a>
       <span class="legal-sep" aria-hidden="true">·</span>
-      <a href="#" id="openPrivacy">Aviso de privacidad</a>
+      <a href="privacy.html" id="openPrivacy" aria-controls="privacyModal">Aviso de privacidad</a>
     </div>
   </div><!-- /.page -->
 
@@ -1052,48 +1053,52 @@
 
       <h3>1. Datos que recabamos</h3>
       <ul>
-        <li>Datos de identificación (nombre, correo electrónico).</li>
-        <li>Datos de contacto y preferencias de búsqueda de alojamiento.</li>
-        <li>Datos técnicos de navegación (IP, dispositivo, páginas visitadas).</li>
+        <li>Datos de identificación y cuenta (nombre completo, correo electrónico, fecha de nacimiento, género).</li>
+        <li>Preferencias de búsqueda, favoritos, conversaciones de chat y gestión de estancias.</li>
+        <li>Datos y documentos de verificación de arrendadores (cuando publican propiedades).</li>
+        <li>Datos técnicos de navegación (IP, dispositivo, páginas visitadas en el sitio informativo).</li>
       </ul>
 
       <h3>2. Finalidades del tratamiento</h3>
       <ul>
-        <li>Brindar el servicio de búsqueda y contacto de alojamiento estudiantil.</li>
-        <li>Enviar información relacionada con el servicio.</li>
-        <li>Analítica y mejora del sitio mediante herramientas como Google Analytics / Tag Manager.</li>
+        <li>Brindar el servicio de búsqueda y contacto de alojamiento estudiantil en la aplicación.</li>
+        <li>Validar la identidad de arrendadores y mantener la seguridad de la plataforma.</li>
+        <li>Analítica y mejora del sitio informativo mediante Google Analytics / Tag Manager.</li>
       </ul>
 
       <h3>3. Transferencia de datos</h3>
       <p>Sus datos no serán transferidos a terceros sin su consentimiento, salvo las excepciones previstas en el
         artículo 37 de la LFPDPPP.</p>
 
-      <h3>4. Derechos ARCO</h3>
-      <p>Usted puede ejercer sus derechos de Acceso, Rectificación, Cancelación y Oposición enviando un correo a
+      <h3>4. Derechos ARCO y eliminación de cuenta</h3>
+      <p>Usted puede eliminar su cuenta desde la app o siguiendo el proceso en
+        <a href="delete-account.html">Eliminar cuenta</a>, y ejercer sus derechos ARCO enviando un correo a
         <a href="mailto:unihome0412@gmail.com">unihome0412@gmail.com</a>.
       </p>
 
       <h3>5. Cookies y tecnologías de rastreo</h3>
-      <p>Este sitio utiliza cookies y Google Tag Manager para fines analíticos. Puede deshabilitarlas desde la
+      <p>Este sitio informativo utiliza cookies y Google Tag Manager para fines analíticos. Puede deshabilitarlas desde la
         configuración de su navegador.</p>
 
       <h3>6. Cambios al aviso</h3>
-      <p>Cualquier modificación a este aviso será publicada en esta misma sección. Última actualización:
-        <span id="privacyDate"></span>.
+      <p>Cualquier modificación a este aviso será publicada en nuestra
+        <a href="privacy.html">página completa del Aviso de privacidad</a>. Versión vigente: <strong>1.0</strong> ·
+        Última actualización: <time datetime="2026-12-03">3 de diciembre de 2026</time>.
       </p>
     </div>
   </div>
 
   <script>
     const LINKS = {
-      googlePlay: "https://play.google.com/",
+      googlePlay: "https://play.google.com/store/apps/details?id=mx.unihome.app",
       instagram: "https://www.instagram.com/unihome0412/",
       facebook: "https://www.facebook.com/people/Unihome/61596543299731/",
       youtube: "https://www.youtube.com/@UniHome-p4k"
     };
 
     document.querySelectorAll("[data-link]").forEach(function (element) {
-      const url = LINKS[element.dataset.link];
+      const linkType = element.dataset.link;
+      const url = LINKS[linkType];
 
       if (url) {
         element.href = url;
@@ -1108,25 +1113,24 @@
       element.addEventListener("click", function () {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
-          event: "social_click",
-          link_type: element.dataset.link,
+          event: linkType === "googlePlay" ? "playstore_click" : "social_click",
+          link_type: linkType,
           link_url: element.href || ""
         });
       });
     });
 
-    // ===== Aviso de privacidad (modal) =====
+    // ===== Aviso de privacidad (modal con focus trap y soporte de #privacidad) =====
     (function () {
       const modal = document.getElementById("privacyModal");
       const openBtn = document.getElementById("openPrivacy");
       const closeBtn = document.getElementById("closePrivacy");
-      const dateEl = document.getElementById("privacyDate");
       let lastFocused = null;
 
-      if (dateEl) {
-        dateEl.textContent = new Date().toLocaleDateString("es-MX", {
-          year: "numeric", month: "long", day: "numeric"
-        });
+      function getFocusable() {
+        return Array.from(modal.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        ));
       }
 
       function openModal(e) {
@@ -1144,7 +1148,12 @@
         modal.classList.remove("is-open");
         modal.setAttribute("aria-hidden", "true");
         document.body.classList.remove("legal-open");
-        if (lastFocused) lastFocused.focus();
+        if (window.location.hash === "#privacidad") {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        if (lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
+        }
       }
 
       openBtn.addEventListener("click", openModal);
@@ -1155,10 +1164,32 @@
       });
 
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+        if (!modal.classList.contains("is-open")) return;
+
+        if (e.key === "Escape") {
           closeModal();
+          return;
+        }
+
+        if (e.key === "Tab") {
+          const focusable = getFocusable();
+          if (focusable.length === 0) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
         }
       });
+
+      if (window.location.hash === "#privacidad") {
+        openModal();
+      }
     })();
   </script>
 </body>
